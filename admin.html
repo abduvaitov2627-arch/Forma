@@ -128,7 +128,7 @@
             <h2>Admin Panel (Foydalanuvchilar)</h2>
             <div>
                 <button id="clearBtn" class="btn btn-danger" style="margin-right: 1rem;">Barchasini o'chirish</button>
-                <a href="index.html" class="btn btn-primary">Tizimga qaytish</a>
+                <button id="logoutBtn" class="btn btn-primary">Chiqish</button>
             </div>
         </div>
 
@@ -153,6 +153,14 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            if (sessionStorage.getItem('isAdmin') !== 'true') {
+                document.body.innerHTML = '<h2 style="text-align: center; margin-top: 20%; color: red;">Kirish ruxsat etilmagan! 2 soniyadan so\'ng orqaga qaytarilasiz...</h2>';
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+                return;
+            }
+
             const usersTableBody = document.getElementById('usersTableBody');
             const emptyMessage = document.getElementById('emptyMessage');
             const clearBtn = document.getElementById('clearBtn');
@@ -186,6 +194,11 @@
                     localStorage.removeItem('edu_platform_users');
                     loadUsers();
                 }
+            });
+
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                sessionStorage.removeItem('isAdmin');
+                window.location.href = 'index.html';
             });
 
             loadUsers();
