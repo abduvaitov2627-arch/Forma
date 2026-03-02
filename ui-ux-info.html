@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI/UX Dizayn Haqida - O'quv Platformasi</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f9fafb;
+            --surface: #ffffff;
+            --text-main: #111827;
+            --text-light: #4b5563;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary), #818cf8);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom-left-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.8rem;
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            text-decoration: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+        }
+
+        .topics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .topic-bx {
+            background: #eef2ff;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+        }
+
+        .topic-bx h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 600px) {
+            .topics {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero">
+        <h1>UI/UX Dizayn Nima?</h1>
+        <p>Foydalanuvchi interfeysi (UI) va foydalanuvchi tajribasi (UX) farqi hamda ahamiyati.</p>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>User Interface (UI) - Foydalanuvchi Interfeysi</h2>
+            <p>UI dizayn - bu ilova yoki veb-saytning tashqi ko'rinishiga qaratilgan jarayon bo'lib, u foydalanuvchining
+                e'tiborini tortadigan, hamda mahsulotning brendiga monand vizual elementlarni o'z ichiga oladi.</p>
+            <p>Bunga tugmalar, piktogrammalar (iconlar), ranglar uyg'unligi, tipografiya (shriftlar) va sahifaning
+                o'zaro ta'sir qiluvchi har qanday elementlari, jumladan, animatsiyalar ham kiradi. Ularning qanday
+                ishlashi va qanchalik go'zalligi UI mutaxassisi zimmasidadir.</p>
+        </div>
+
+        <div class="card">
+            <h2>User Experience (UX) - Foydalanuvchi Tajribasi</h2>
+            <p>UX dizayn - bu foydalanuvchining tizim bilan muloqot qilganda nimalarni his qilishi va uni tushunish oson
+                yoki qiyinligiga qaratilgan tahliliy jarayondir. Maqsad foydalanuvchi tajribasini maksimal
+                qulaylashtirish sanaladi.</p>
+            <p>Yaxshi UX - mijozning o'z maqsadiga eng qisqa yo'l bilan, adashib ketmasdan oson va tezkor yetib
+                borishini ta'minlashni anglatadi. UX dizayner foydalanuvchilar qanday fikrlashini tadqiq qiladi,
+                intervyular oladi va ularning muammolariga yechim izlab prototiplar chizadi.</p>
+        </div>
+
+        <div class="card" style="border-left-color: #10b981;">
+            <h2 style="color: #10b981;">UI va UX o'rtasidagi farq</h2>
+            <p>Agar biz raqamli mahsulotni bino sifatida tasavvur qilsak, <strong>UX</strong> - bu binoning loyihasi,
+                poydevori, rejalashtirilgan xonalari va eshik-derazalar qayerda joylashgani (ya'ni, u yashash uchun
+                qanchalik qulayligi). <strong>UI</strong> esa - bu binoning tashqi ko'rinishi, bo'yoq ranglari, mebellar
+                va yoritish tizimlaridir (ya'ni, u qanchalik chiroyli).</p>
+
+            <div class="topics">
+                <div class="topic-bx">
+                    <h3>UI Focus</h3>
+                    <ul style="margin-left: 1.5rem; color: var(--text-light);">
+                        <li>Vizual Dizayn</li>
+                        <li>Ranglar palitrasi</li>
+                        <li>Grafik dizayn</li>
+                        <li>Tipografiya</li>
+                    </ul>
+                </div>
+                <div class="topic-bx">
+                    <h3>UX Focus</h3>
+                    <ul style="margin-left: 1.5rem; color: var(--text-light);">
+                        <li>Tadqiqotlar</li>
+                        <li>Ekranning wireframelari</li>
+                        <li>Logik qulaylik va Strukturasi</li>
+                        <li>Stsenariylar</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="index.html" class="btn">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    style="margin-right: 8px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Asosiy sahifaga qaytish
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>

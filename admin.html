@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Foydalanuvchilar</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --error: #ef4444;
+            --bg: #f3f4f6;
+            --surface: #ffffff;
+            --text-main: #111827;
+            --border: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding: 2rem;
+            background-image: radial-gradient(circle at 10% 20%, rgb(238, 242, 255) 0%, rgb(243, 244, 246) 90%);
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--surface);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        tr:hover {
+            background-color: #f9fafb;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background-color: var(--error);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 2rem;
+            color: #6b7280;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Admin Panel (Foydalanuvchilar)</h2>
+            <div>
+                <button id="clearBtn" class="btn btn-danger" style="margin-right: 1rem;">Barchasini o'chirish</button>
+                <a href="index.html" class="btn btn-primary">Tizimga qaytish</a>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Login (Email)</th>
+                        <th>Parol</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <!-- Foydalanuvchilar shu yerga qo'shiladi -->
+                </tbody>
+            </table>
+        </div>
+        <div id="emptyMessage" class="empty-message" style="display: none;">
+            Hozircha foydalanuvchilar tizimda ro'yxatdan o'tmagan.
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const usersTableBody = document.getElementById('usersTableBody');
+            const emptyMessage = document.getElementById('emptyMessage');
+            const clearBtn = document.getElementById('clearBtn');
+
+            function loadUsers() {
+                const users = JSON.parse(localStorage.getItem('edu_platform_users')) || {};
+                const userKeys = Object.keys(users);
+
+                usersTableBody.innerHTML = '';
+
+                if (userKeys.length === 0) {
+                    emptyMessage.style.display = 'block';
+                    document.querySelector('table').style.display = 'none';
+                } else {
+                    emptyMessage.style.display = 'none';
+                    document.querySelector('table').style.display = 'table';
+                    userKeys.forEach((username, index) => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${index + 1}</td>
+                            <td><strong>${username}</strong></td>
+                            <td style="font-family: monospace; background: #e5e7eb; padding: 0.3rem 0.6rem; border-radius: 4px; color: var(--text-main); font-weight: 500;">${users[username]}</td>
+                        `;
+                        usersTableBody.appendChild(tr);
+                    });
+                }
+            }
+
+            clearBtn.addEventListener('click', () => {
+                if (confirm("Barcha foydalanuvchilarni o'chirishga ishonchingiz komilmi?")) {
+                    localStorage.removeItem('edu_platform_users');
+                    loadUsers();
+                }
+            });
+
+            loadUsers();
+        });
+    </script>
+</body>
+
+</html>
